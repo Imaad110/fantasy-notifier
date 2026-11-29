@@ -1,25 +1,51 @@
-# fantasy-notifier
-#Fantasy football last-minute injury notifier 
+# Fantasy Notifier
+A Python CLI tool that checks live NFL injury data for your fantasy football lineup and flags injured players before kickoff.
 
-# Project Goal 
-As a new user of fantasy football, it's easy to lose games because last-minute injury reports and inactive lists drop right before kickoff when it's too late to change a lineup. Current fantasy apps push generic, cluttered notifications hours in advance, but miss the sudden game-day scratches. This project builds a targeted notification script that pulls live injury feeds and instantly alerts the user to swap locked players before kickoff.
+## The Problem
+Checking every player on your fantasy roster for last-minute injury updates takes time before games start. This tool checks your entire lineup (or a single player) in one terminal command using live NFL data.
 
-MVP Scope
-- Local Configuration (lineup.json): Tracks the user's selected players and roster IDs locally.
-- API Integration: Uses Python's requests library to fetch live NFL injury and status feeds from a free sports API.
-- **Status Parsing:** Filters incoming JSON data to check if any tracked players are flagged as inactive or injured.
-- Alert System:** Triggers terminal or local notifications right before game locks.
+## How It Works
+The script reads your roster from `data/lineup.json` (or a player name from the command line), fetches live NFL player data from the Sleeper API, and prints timestamped alerts for any injured players.
+
+![System Diagram](docs/system_diagram.png)
 
 ## Tech Stack
-- Language: Python 
-- Libraries: requests, json, datetime
-- Data Storage: Local JSON file
-- Data Source: Free sports/injury API feed 
+- Python 3
+- `requests` library
+- [Sleeper NFL Players API](https://api.sleeper.app/v1/players/nfl)
 
-## Future Plans
-- Automated lineup fetching directly from fantasy platform APIs.
-- Historical tracking of player injury trends and frequency.
+## Setup & Usage
+```bash
+git clone [https://github.com/Imaad110/fantasy-notifier.git](https://github.com/Imaad110/fantasy-notifier.git)
+cd fantasy-notifier
+pip install -r requirements.txt
+```
 
-## Documentation
-- [System Architecture Diagram](docs/system_diagram.md)
-- [Eisenhower Matrix](docs/eisenhower_matrix.md)
+**Check your full lineup** (edit `data/lineup.json` to change players):
+```bash
+python3 src/main.py
+```
+
+**Check a single player:**
+```bash
+python3 src/main.py "Jalen Hurts"
+```
+
+**Example Output:**
+```text
+Fetching live NFL injury data...
+Injury check (2026-11-28 21:50:31)
+Warning: 1 of your players are flagged for injury
+- Jalen Hurts (QB, PHI): IR - Calf
+```
+
+## Roadmap
+- [x] Load lineup from `data/lineup.json`
+- [x] Fetch live NFL injury data from Sleeper API
+- [x] Print timestamped injury alerts
+- [x] Single-player CLI lookup
+- [ ] Email or SMS notifications
+
+## Demo
+
+[Project Walkthrough Video]()
