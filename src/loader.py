@@ -6,7 +6,7 @@ def load_lineup(filepath="data/lineup.json"):
         with open(filepath, "r") as file:
             data = json.load(file)
     except FileNotFoundError:
-        print(f"Error: Could not find lineupe file at '{filepath}'")
+        print(f"Error: Could not find lineup file at '{filepath}'")
         return []
     except json.JSONDecodeError:
         print(f"Error: '{filepath}' is not a valid JSON file")
