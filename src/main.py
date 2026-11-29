@@ -5,6 +5,7 @@ from parser import find_injured_players, find_single_player
 from notifier import print_alerts
 
 def main():
+    #join args so multi-word names work even without quotes
     if len(sys.argv) > 1:
         player_name = " ".join(sys.argv[1:])
         print(f"Fetching live NFL injury data for {player_name}...")

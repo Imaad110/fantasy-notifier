@@ -1,7 +1,7 @@
 import json
 
 def load_lineup(filepath="data/lineup.json"):
-    
+    #handle missing or broken json without crashing
     try:
         with open(filepath, "r") as file:
             data = json.load(file)
@@ -11,7 +11,7 @@ def load_lineup(filepath="data/lineup.json"):
     except json.JSONDecodeError:
         print(f"Error: '{filepath}' is not a valid JSON file")
         return []
-    
+    #make sure the file actually has players in it
     players = data.get("players", [])
     if not players:
         print("Warning: Your lineup file is empty. Add players to Lineup.json")

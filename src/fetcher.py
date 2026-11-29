@@ -3,6 +3,7 @@ import requests
 NFL_PLAYERS_URL = "https://api.sleeper.app/v1/players/nfl"
 
 def fetch_nfl_players():
+    #15s timeout so the script doesn't hang if sleeper is slow
     try: 
         response = requests.get(NFL_PLAYERS_URL, timeout=15)
         response.raise_for_status() 
@@ -16,7 +17,7 @@ def fetch_nfl_players():
     except ValueError:
         print("Error: Received invalid JSON from the NFL API.")
         return {}
-
+# exit cleanly if wifi is out or api fails
 
 if __name__ == "__main__":
     print("Fetching live NFL player data")

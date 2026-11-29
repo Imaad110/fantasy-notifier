@@ -20,7 +20,7 @@ def find_injured_players(lineup, nfl_players):
         if not match:
             continue
 
-        # Sleeper leaves injury_status as None when a player is healthy
+        #sleeper leaves injury_status as None when a player is healthy
         status = match.get("injury_status")
         if status:
             flagged.append({
